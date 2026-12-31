@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CARILLON — 1658 Flemish Belfry &amp; Speeltrommel Blueprint</title>
+  <meta name="description" content="A 1658 Flemish bronze carillon rhythm & mechanical speeltrommel drum-pinning game styled as a Prussian cyanotype architectural blueprint with 5-partial bronze bell synthesis." />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="bp-shell">
+    <!-- Top Architectural Title Block Bar -->
+    <header class="bp-header" aria-label="Carillon controls and status">
+      <div class="bp-brand">
+        <span class="bp-sheet-no">DWG. 1658</span>
+        <span class="bp-title">CARILLON</span>
+      </div>
+
+      <nav class="mode-tabs" aria-label="Carillon modes">
+        <button id="tab-peal" class="tab-btn active" type="button">LIVE PEAL</button>
+        <button id="tab-drum" class="tab-btn" type="button">PIN DRUM</button>
+        <button id="tab-free" class="tab-btn" type="button">COMPOSER</button>
+      </nav>
+
+      <div class="bp-actions">
+        <button id="btn-mute" class="bp-icon-btn" type="button" title="Mute Audio (M)" aria-label="Toggle Sound">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+        <button id="btn-restart" class="bp-icon-btn" type="button" title="Restart (R)" aria-label="Restart">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Cyanotype Drafting Workspace -->
+    <main class="bp-main">
+      <!-- Left Blueprint Ledger (Desktop) -->
+      <aside class="bp-sidebar left-sidebar" aria-label="Score and song selection">
+        <section class="bp-block">
+          <div class="block-head">
+            <span class="block-eyebrow" id="ledger-eyebrow">BELFRY REPERTOIRE</span>
+            <span class="block-meta" id="ledger-meta">6 SCORES</span>
+          </div>
+          <div id="song-list" class="song-list"></div>
+        </section>
+
+        <section class="bp-block" id="composer-tools" style="display:none;">
+          <div class="block-head">
+            <span class="block-eyebrow">SPEELTROMMEL BENCH</span>
+            <span class="block-meta" id="bpm-readout">108 BPM</span>
+          </div>
+          <div class="tool-stack">
+            <label class="range-row">
+              <span>TEMPO</span>
+              <input id="bpm-slider" type="range" min="76" max="144" step="2" value="108" />
+            </label>
+            <div class="tool-btn-row">
+              <button id="btn-scale" class="mini-btn" type="button">SCALE: DORIAN</button>
+              <button id="btn-euclid" class="mini-btn" type="button">EUCLIDEAN</button>
+              <button id="btn-clear-drum" class="mini-btn" type="button">CLEAR</button>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Center Blueprint Elevation Canvas -->
+      <section class="bp-stage" aria-label="Carillon belfry stage">
+        <div class="stage-frame">
+          <canvas id="game-canvas" aria-label="1658 Bruges Carillon Belfry and Speeltrommel"></canvas>
+
+          <!-- Compact HUD strip overlaid cleanly at top-inside frame -->
+          <div class="canvas-hud">
+            <div class="hud-chip">
+              <span class="chip-k">SCORE</span>
+              <span id="hud-score" class="chip-v">0</span>
+            </div>
+            <div class="hud-chip">
+              <span class="chip-k" id="hud-mid-k">STREAK</span>
+              <span id="hud-mid-v" class="chip-v">0×</span>
+            </div>
+            <div class="hud-chip accent">
+              <span class="chip-k" id="hud-right-k">ACCURACY</span>
+              <span id="hud-right-v" class="chip-v">100%</span>
+            </div>
+          </div>
+
+          <!-- Title Welcome Card -->
+          <div id="title-overlay" class="bp-modal">
+            <div class="bp-card">
+              <div class="card-stamp">BRUGES BELFRY · SHEET IV · 1658</div>
+              <h1 class="card-title">CARILLON</h1>
+              <p class="card-desc">Ring six tuned Flemish bronze bells in live rhythm, or screw brass pegs into the rotating <em>speeltrommel</em> drum to restore historic quarter-hour melodies.</p>
+              <div class="card-cta-stack">
+                <button id="btn-start-peal" class="bp-primary-btn" type="button">PLAY LIVE PEAL</button>
+                <div class="card-cta-row">
+                  <button id="btn-start-drum" class="bp-secondary-btn" type="button">PIN THE DRUM</button>
+                  <button id="btn-start-daily" class="bp-secondary-btn" type="button">DAILY PEAL</button>
+                </div>
+                <button id="btn-start-free" class="bp-ghost-btn" type="button">FREE SPEELTROMMEL COMPOSER</button>
+              </div>
+              <div class="card-keys">
+                <span><kbd>A S D J K L</kbd> or <kbd>1–6</kbd> Strike Bells</span>
+                <span><strong>Click / Tap</strong> Bells or Drum Pegs</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Performance / Commission Result Card -->
+          <div id="result-overlay" class="bp-modal hidden">
+            <div class="bp-card">
+              <div id="res-stamp" class="card-stamp">PEAL CONCLUDED</div>
+              <div id="res-grade" class="grade-seal">S</div>
+              <h2 id="res-title" class="res-title">MATINS PEEL</h2>
+              <div id="res-stats" class="res-stats"></div>
+              <div class="card-cta-row">
+                <button id="btn-res-replay" class="bp-secondary-btn" type="button">REPLAY</button>
+                <button id="btn-res-next" class="bp-primary-btn" type="button">NEXT SCORE →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Acoustic Telemetry & Controls (Desktop) -->
+      <aside class="bp-sidebar right-sidebar" aria-label="Bell acoustics and instructions">
+        <section class="bp-block">
+          <div class="block-head">
+            <span class="block-eyebrow">FLEMISH PARTIALS</span>
+            <span class="block-meta" id="active-scale-meta">D DORIAN</span>
+          </div>
+          <p class="block-copy">Each bronze bell synthesizes 5 authentic 17th-century Flemish partials: <strong>Hum (0.5×)</strong>, <strong>Prime (1×)</strong>, <strong>Minor-Third Tierce (1.2×)</strong>, <strong>Quint (1.5×)</strong>, and <strong>Nominal (2×)</strong> through a stone-belfry convolution reverb.</p>
+        </section>
+
+        <section class="bp-block">
+          <div class="block-head">
+            <span class="block-eyebrow">HOW TO PLAY</span>
+          </div>
+          <ul class="bp-rules" id="mode-rules">
+            <li><strong>Live Peal:</strong> Tap <kbd>A S D J K L</kbd> (or <kbd>1–6</kbd> / click bells) as golden pegs cross the brass strike bar.</li>
+            <li><strong>Pin Drum:</strong> Click drum cells to place brass pegs on glowing blueprint ghosts and remove red rust-pegs.</li>
+            <li><strong>Composer:</strong> Craft your own 16-step polyrhythmic bell loops live!</li>
+          </ul>
+        </section>
+
+        <section class="bp-block action-pad-desk">
+          <button id="btn-action-primary" class="bp-secondary-btn full-w" type="button">PAUSE / PLAY (SPACE)</button>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Bottom Interactive 6-Bell Keyboard Strip (Great on Mobile & Desktop!) -->
+    <footer class="bell-dock" aria-label="Six bronze bell strike keys">
+      <button class="bell-key" data-bell="0" type="button"><span class="bk-note">D4</span><span class="bk-key">A · 1</span></button>
+      <button class="bell-key" data-bell="1" type="button"><span class="bk-note">F4</span><span class="bk-key">S · 2</span></button>
+      <button class="bell-key" data-bell="2" type="button"><span class="bk-note">G4</span><span class="bk-key">D · 3</span></button>
+      <button class="bell-key" data-bell="3" type="button"><span class="bk-note">A4</span><span class="bk-key">J · 4</span></button>
+      <button class="bell-key" data-bell="4" type="button"><span class="bk-note">C5</span><span class="bk-key">K · 5</span></button>
+      <button class="bell-key" data-bell="5" type="button"><span class="bk-note">D5</span><span class="bk-key">L · 6</span></button>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
